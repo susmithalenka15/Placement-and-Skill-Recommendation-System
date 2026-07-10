@@ -1,5 +1,6 @@
+
 import gradio as gr
-from code import predict_placement
+from model import predict_placement
 
 
 def build_demo():
@@ -18,8 +19,8 @@ def build_demo():
             gr.Slider(0, 100, step=1, label="HSC Marks"),
         ],
         outputs=[
-            gr.Textbox(label="Prediction"),
-            gr.Textbox(label="Skill Recommendations"),
+            gr.Textbox(label="Placement Prediction"),
+            gr.Textbox(label="Recommendations"),
         ],
         title="Placement and Skill Recommendation System",
         description="Predict placement chances using Logistic Regression.",
@@ -32,5 +33,5 @@ if __name__ == "__main__":
         share=True,
         inbrowser=True,
         server_name="0.0.0.0",
-        server_port=7861,
+        server_port=7863,
     )

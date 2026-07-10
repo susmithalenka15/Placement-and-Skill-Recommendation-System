@@ -98,6 +98,13 @@ joblib.dump(scaler, base_dir / "scaler.pkl")
 import pandas as pd
 
 def predict_placement(cgpa, internships, projects, workshops, aptitude, softskills, extracurricular, training, ssc, hsc):
+    import joblib
+    from pathlib import Path
+    
+    # Load the saved model and scaler
+    base_dir = Path(__file__).resolve().parent
+    best_model = joblib.load(base_dir / "placement_model.pkl")
+    scaler = joblib.load(base_dir / "scaler.pkl")
 
     if not (0 <= cgpa <= 10):
         return "❌ Invalid Input", "CGPA must be between 0 and 10."
